@@ -10,7 +10,7 @@ tasks:
       - cmd: powershell -Command "if (Test-Path '{{.TEMP_DIR}}') { task clean }"
         silent: true
       - mkdir -p {{.TEMP_DIR}}
-      - copier copy --trust --data project_name=test-project --data description="Test project" --data author="Test <test@example.com>" --data license=MIT --data docs_repo_url="" . {{.TEMP_DIR}}
+      - copier copy --trust --vcs-ref HEAD --data project_name=test-project --data description="Test project" --data author="Test <test@example.com>" --data license=MIT --data docs_repo_url="" . {{.TEMP_DIR}}
 
   clean:
     desc: Remove temporary test directory
