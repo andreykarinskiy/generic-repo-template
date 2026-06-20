@@ -1,0 +1,28 @@
+project_name:
+  type: str
+  help: Project name
+
+description:
+  type: str
+  help: Brief project description
+
+author:
+  type: str
+  help: Author name and email
+
+license:
+  type: str
+  default: MIT
+  help: License type (e.g., MIT, Apache-2.0)
+
+docs_repo_url:
+  type: str
+  default: ""
+  help: URL of doc-repo-template (leave empty to skip external docs)
+
+_exclude:
+  - pyproject.toml
+  - copier.yml
+  - ".git"
+  - "*.pyc"
+  - "__pycache__"
