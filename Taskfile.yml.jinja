@@ -4,6 +4,7 @@ tasks:
   init:
     desc: Initialize repository after template creation
     cmds:
+      - git init
       - pre-commit install --hook-type commit-msg --hook-type pre-push
       - task: install
 
@@ -22,17 +23,12 @@ tasks:
     cmds:
       - echo "Override in language-specific template"
 
-  test:
-    desc: Run tests
-    cmds:
-      - echo "Override in language-specific template"
-
   version:
     desc: Show current project version
     cmds:
       - python -c "import json; print(json.load(open('version.json'))['version'])"
 
-  release:
+  release:start:
     desc: Start release process (bump version via commitizen)
     cmds:
-      - echo "Реализовать правильный алгоритм создания релиза"
+      - cz bump --yes
