@@ -1,33 +1,20 @@
 version: "3"
 
+vars:
+  TEMP_DIR: .playground
+
 tasks:
-  init:
-    desc: Initialize repository after template creation
-    cmds:
-      - pre-commit install --hook-type commit-msg --hook-type pre-push
-      - task: install
-
-  install:
-    desc: Install dependencies
-    cmds:
-      - echo "Override in language-specific template"
-
-  lint:
-    desc: Run linters
-    cmds:
-      - echo "Override in language-specific template"
-
-  build:
-    desc: Build project
-    cmds:
-      - echo "Override in language-specific template"
-
   test:
-    desc: Run tests
+    desc: Test that Copier work
     cmds:
-      - echo "Override in language-specific template"
+      - cmd: powershell -Command "if (Test-Path '{{.TEMP_DIR}}') { task clean }"
+        silent: true
+      - mkdir -p {{.TEMP_DIR}}
+      - copier copy --trust --data project_name=test-project --data description="Test project" --data author="Test <test@example.com>" --data license=MIT --data docs_repo_url="" . {{.TEMP_DIR}}
 
-  release:
-    desc: Start release process (bump version via commitizen)
+  clean:
+    desc: Remove temporary test directory
     cmds:
-      - echo "Реализовать правильный алгоритм создания релиза"
+      - cmd: powershell -Command "Remove-Item -Recurse -Force -LiteralPath '{{.TEMP_DIR}}' -ErrorAction SilentlyContinue"
+        silent: true
+

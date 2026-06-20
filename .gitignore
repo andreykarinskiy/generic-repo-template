@@ -4,4 +4,4 @@ ROADMAP.md
 TASKS.md
 *.egg-info/
 .venv/
-
+.playground/
