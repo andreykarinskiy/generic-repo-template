@@ -26,6 +26,16 @@ This project follows the generic-repo-template conventions.
 | `task test` | Run tests |
 | `task release:start` | Start a release (bump version) |
 
+## Versioning
+
+- Version is stored in `version.json` — `{"version": "0.1.0"}`
+- **Commitizen** (`.cz.toml`) manages version bumps via Conventional Commits
+- `task release:start` runs `cz bump --yes` to:
+  - Determine the next SemVer version from commit history
+  - Update `version.json`
+  - Create a version tag (`v*`)
+- CI generates `CHANGELOG.md` and creates a GitHub Release on tag push
+
 ## CI/CD
 
 - **CI** (`.github/workflows/ci.yml`) — runs lint + build on PR and push to master/main

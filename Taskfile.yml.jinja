@@ -27,6 +27,11 @@ tasks:
     cmds:
       - echo "Override in language-specific template"
 
+  version:
+    desc: Show current project version
+    cmds:
+      - python -c "import json; print(json.load(open('version.json'))['version'])"
+
   release:
     desc: Start release process (bump version via commitizen)
     cmds:

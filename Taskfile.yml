@@ -17,4 +17,3 @@ tasks:
     cmds:
       - cmd: powershell -Command "Remove-Item -Recurse -Force -LiteralPath '{{.TEMP_DIR}}' -ErrorAction SilentlyContinue"
         silent: true
-
