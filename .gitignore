@@ -2,3 +2,6 @@
 PLANNING.md
 ROADMAP.md
 TASKS.md
+*.egg-info/
+.venv/
+

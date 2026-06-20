@@ -26,3 +26,4 @@ _exclude:
   - ".git"
   - "*.pyc"
   - "__pycache__"
+  - "*.egg-info"
