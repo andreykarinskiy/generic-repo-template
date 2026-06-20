@@ -12,7 +12,6 @@ license:
   help: License type (e.g., MIT, Apache-2.0)
 
 _exclude:
-  - pyproject.toml
   - copier.yml
   - ".git"
   - "*.pyc"

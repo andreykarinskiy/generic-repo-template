@@ -4,6 +4,11 @@ vars:
   TEMP_DIR: .playground
 
 tasks:
+  install-dev:
+    desc: Install template development dependencies
+    cmds:
+      - pip install commitizen pre-commit copier
+
   test:
     desc: Test that Copier work
     cmds:
